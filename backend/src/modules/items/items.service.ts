@@ -24,7 +24,7 @@ export class ItemsService {
     const saved = await this.itemRepo.save(item);
     const found = await this.itemRepo.findOne({
       where: { id: saved.id },
-      relations: ['category', 'brand'],
+      relations: { category: true, brand: true },
     });
     const instance = plainToInstance(ItemResponseDto, found, {
       excludeExtraneousValues: true,
@@ -40,7 +40,7 @@ export class ItemsService {
       skip,
       take: limit,
       where: keyword?.trim() ? { name: ILike(`%${keyword.trim()}%`) } : {},
-      relations: ['category', 'brand'],
+      relations: { category: true, brand: true },
       order: { createdAt: 'DESC' },
     });
 
@@ -53,7 +53,7 @@ export class ItemsService {
   async detail(id: string) {
     const item = await this.itemRepo.findOne({
       where: { id },
-      relations: ['category', 'brand'],
+      relations: { category: true, brand: true },
     });
     if (!item) throw new NotFoundException('Item not found');
     const instance = plainToInstance(ItemResponseDto, item, {
@@ -74,7 +74,7 @@ export class ItemsService {
     await this.itemRepo.save(item);
     const found = await this.itemRepo.findOne({
       where: { id },
-      relations: ['category', 'brand'],
+      relations: { category: true, brand: true },
     });
     const instance = plainToInstance(ItemResponseDto, found, {
       excludeExtraneousValues: true,

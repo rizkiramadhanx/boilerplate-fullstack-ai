@@ -53,7 +53,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
             actions: true,
           },
         },
-        relations: ['role'],
+        relations: { role: true },
       });
 
       if (!user) {

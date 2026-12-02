@@ -71,7 +71,7 @@ export class UserService {
   async getUserById(id: string) {
     const user = await this.userRepository.findOne({
       where: { id },
-      relations: ['role'],
+      relations: { role: true },
     });
 
     if (!user) {
@@ -159,7 +159,7 @@ export class UserService {
     const [users, total] = await this.userRepository.findAndCount({
       skip,
       take: limit,
-      relations: ['role'],
+      relations: { role: true },
       select: {
         id: true,
         name: true,

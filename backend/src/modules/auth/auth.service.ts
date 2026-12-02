@@ -130,7 +130,7 @@ export class AuthService {
   }> {
     const userExists = await this.userRepository.findOne({
       where: { email: userLogin.email },
-      relations: ['role'],
+      relations: { role: true },
     });
 
     if (!userExists) {
@@ -188,7 +188,8 @@ export class AuthService {
     } catch (error) {
       console.error('Error in registerUser:', error);
       throw new InternalServerErrorException(
-        'Failed to register user: ' + error.message,
+        'Failed to register user: ' +
+          (error instanceof Error ? error.message : String(error)),
       );
     }
   }
@@ -225,7 +226,7 @@ export class AuthService {
   async getUserProfile(id: string) {
     const user = await this.userRepository.findOne({
       where: { id },
-      relations: ['role'],
+      relations: { role: true },
     });
 
     const userSerialized = plainToInstance(UserEntity, user);

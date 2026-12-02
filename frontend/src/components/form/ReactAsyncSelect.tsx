@@ -47,7 +47,7 @@ export const ReactAsyncSelect = forwardRef<any, ReactAsyncSelectProps>(
     const primaryColor = theme.colors.primary;
 
     // Debounce implementation
-    const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+    const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const debouncedLoadOptions = useCallback(
       (inputValue: string, callback: (options: OptionType[]) => void) => {

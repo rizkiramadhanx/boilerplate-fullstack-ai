@@ -51,7 +51,7 @@ export default function Topbar() {
           <Text fw={800} c="orange" size="lg">
             Boilerplate
           </Text>
-          <Text fw={600} c="green" size="lg">
+          <Text fw={600} c="primary" size="lg">
             App
           </Text>
         </Box>

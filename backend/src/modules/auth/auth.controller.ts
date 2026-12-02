@@ -56,7 +56,10 @@ export class AuthController {
         const status = error.getStatus();
         return createErrorResponse(error.message, status);
       }
-      return createErrorResponse(error.response?.message, 401);
+      const message =
+        (error as { response?: { message?: string } })?.response?.message ||
+        (error instanceof Error ? error.message : 'Unauthorized');
+      return createErrorResponse(message, 401);
     }
   }
 
@@ -70,7 +73,10 @@ export class AuthController {
         const status = error.getStatus();
         return createErrorResponse(error.message, status);
       }
-      return createErrorResponse(error.response?.message, 401);
+      const message =
+        (error as { response?: { message?: string } })?.response?.message ||
+        (error instanceof Error ? error.message : 'Unauthorized');
+      return createErrorResponse(message, 401);
     }
   }
 
@@ -82,7 +88,8 @@ export class AuthController {
       await this.authService.sendVerificationEmail(user);
     } catch (error) {
       throw new BadRequestException(
-        error.message || 'Gagal mengirim email verifikasi',
+        (error instanceof Error ? error.message : undefined) ||
+          'Gagal mengirim email verifikasi',
       );
     }
   }
@@ -129,7 +136,12 @@ export class AuthController {
     } catch (err) {
       return res
         .status(HttpStatus.INTERNAL_SERVER_ERROR)
-        .json(createErrorResponse('Failed to get profile', err.message));
+        .json(
+          createErrorResponse(
+            err instanceof Error ? err.message : 'Failed to get profile',
+            HttpStatus.INTERNAL_SERVER_ERROR,
+          ),
+        );
     }
   }
 }

@@ -6,11 +6,8 @@ export type CurrentUserType = {
   role?: { id: string; name: string; actions: string[] } | null;
 };
 
-export const CurrentUser = createParamDecorator<
-  unknown,
-  ExecutionContext,
-  CurrentUserType
->((_: unknown, ctx: ExecutionContext) => {
+export const CurrentUser = createParamDecorator<unknown, CurrentUserType>(
+  (_: unknown, ctx: ExecutionContext) => {
   const req = ctx.switchToHttp().getRequest();
   return req.user as CurrentUserType;
 });

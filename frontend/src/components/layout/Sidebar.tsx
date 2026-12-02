@@ -173,7 +173,7 @@ export default function SidebarResponsive() {
               </Box>
 
               {hasChildren && (
-                <Collapse in={isOpen} mt={"4px"} transitionDuration={300}>
+                <Collapse expanded={isOpen} mt={"4px"} transitionDuration={300}>
                   <Box
                     sx={{
                       mt: "2px",

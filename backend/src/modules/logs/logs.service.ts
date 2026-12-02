@@ -81,7 +81,7 @@ export class LogsService {
   async findOne(id: string): Promise<LogEntity> {
     const log = await this.logRepository.findOne({
       where: { id },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!log) {
       throw new NotFoundException('Log not found');

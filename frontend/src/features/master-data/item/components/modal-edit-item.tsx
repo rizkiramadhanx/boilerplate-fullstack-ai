@@ -12,7 +12,7 @@ import { z } from "zod";
 
 const schema = z.object({
   name: z.string().min(1, "Nama item wajib diisi").max(255),
-  weight: z.number({ invalid_type_error: "Berat wajib diisi" }).min(0, "Berat minimal 0"),
+  weight: z.number({ error: "Berat wajib diisi" }).min(0, "Berat minimal 0"),
   category_id: z.string().nullable().optional(),
   brand_id: z.string().nullable().optional(),
 });
